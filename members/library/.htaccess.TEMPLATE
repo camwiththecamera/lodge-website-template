@@ -1,0 +1,29 @@
+# TEMPLATE — members/library/ protection. DO NOT ship under this name
+# expecting it to work: at deploy time either (a) rename this file to
+# ".htaccess" inside the deployed members/library/ directory after fixing
+# the AuthUserFile path, or (b) PREFERABLY use cPanel > Directory Privacy
+# on the members/ folder, which protects this library along with the
+# members page and creates the real .htaccess + password file for you
+# (then delete this template from the deployed copy).
+#
+# This directory contains CONTROLLED material (Florida floor work manual,
+# Digest of Masonic Law) that must never be publicly fetchable. A file
+# sitting in this folder without working auth in front of it is public,
+# whatever the members page says. Verify after deploy: open each library URL
+# in a private/incognito window — every one must demand a login or 403.
+#
+# The password file must live OUTSIDE the public web root
+# (outside public_html), e.g. /home/<cpanel-user>/.htpasswds/library.passwd
+
+AuthType Basic
+AuthName "Your Lodge Name — Member Library"
+AuthUserFile /home/REPLACE-ME/.htpasswds/library.passwd
+Require valid-user
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  # PDFs must not be cached by shared machines / proxies after logout.
+  Header set Cache-Control "private, no-store"
+</IfModule>

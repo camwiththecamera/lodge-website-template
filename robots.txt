@@ -1,0 +1,12 @@
+# Your Lodge Name — robots.txt
+# NOTE: robots.txt is a request, not a lock. It keeps honest crawlers from
+# indexing the members area; it stops nobody who wants the files. Real
+# protection is the server auth in DEPLOY-SECURITY.md.
+# (This file also tells crawlers the path exists — it is already
+# guessable, and the trade-off favours keeping it out of search results.)
+# The single /members/ rule covers the members page (members/index.html)
+# and the Member Library (members/library/) inside it.
+User-agent: *
+Disallow: /members/
+
+Sitemap: https://www.example.com/sitemap.xml

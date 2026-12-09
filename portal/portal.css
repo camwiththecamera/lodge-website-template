@@ -1,0 +1,485 @@
+/* Your Lodge Name portal. Phone first, lodge colors.
+   One design language covers both page frames in the portal: the shared
+   frame from lib.php (topbar / mainnav) and the older officer pages that
+   carry their own header (portal-header / portal-nav). Every class the
+   pages emit is styled here; nothing renders in default browser dress. */
+
+:root {
+  --navy: #12304A;
+  --navy-dark: #0c2236;
+  --navy-hover: #1b4568;
+  --gold: #D4AF37;
+  --cream: #F3EEE0;
+  --cream-dark: #eae2c8;
+  --ink: #1c2733;
+  --muted: #4d5866;
+  --line: #d8d2bd;
+  --field-line: #b9b294;
+  --error-bg: #fbe9e7;
+  --error-ink: #7c211a;
+  --error-line: #d8a09a;
+  --danger: #8c2b21;
+  --danger-hover: #6f2018;
+  --ok-bg: #e6f2e4;
+  --ok-ink: #27541f;
+  --ok-line: #a4c79d;
+  --note-bg: #fdf6dd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+a { color: var(--navy); }
+a:hover, a:focus { color: var(--navy-hover); }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---- Layout ------------------------------------------------------------ */
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+main.wrap, .portal-main {
+  padding-top: 20px;
+  padding-bottom: 36px;
+}
+
+.portal-main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ---- Header band (both frames) ----------------------------------------- */
+
+.topbar, .portal-header {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 16px 0 14px;
+  border-bottom: 4px solid var(--gold);
+}
+
+.portal-title, .portal-nav, .portal-user {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.brand, .portal-title {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+
+.brand-sub { color: var(--gold); font-weight: 600; }
+
+.who, .portal-user {
+  margin-top: 5px;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+
+/* ---- Nav pills (header, both frames) ------------------------------------ */
+
+.mainnav, .portal-header .portal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.mainnav a, .portal-header .portal-nav a {
+  color: var(--cream);
+  text-decoration: none;
+  padding: 10px 14px;
+  border: 1px solid rgba(243, 238, 224, 0.45);
+  border-radius: 999px;
+  font-size: 0.98rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(243, 238, 224, 0.07);
+}
+
+.mainnav a:hover, .mainnav a:focus,
+.portal-header .portal-nav a:hover, .portal-header .portal-nav a:focus {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.mainnav a[aria-current="page"], .portal-header .portal-nav a[aria-current="page"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+}
+
+.mainnav a[aria-current="page"]:hover, .mainnav a[aria-current="page"]:focus,
+.portal-header .portal-nav a[aria-current="page"]:hover,
+.portal-header .portal-nav a[aria-current="page"]:focus {
+  color: var(--navy-dark);
+}
+
+/* ---- Filter tabs (inbox kind filter, inside the page body) -------------- */
+
+.portal-main .portal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: none;
+  margin: 16px 0 18px;
+  padding: 0;
+}
+
+.portal-main .portal-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+}
+
+.portal-main .portal-nav a:hover, .portal-main .portal-nav a:focus {
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.portal-main .portal-nav a[aria-current="page"] {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+/* ---- Headings and text --------------------------------------------------- */
+
+h1 { font-size: 1.65rem; margin: 0 0 10px; color: var(--navy); line-height: 1.25; }
+h2 { font-size: 1.18rem; margin: 20px 0 8px; color: var(--navy); line-height: 1.3; }
+
+.card h2:first-child, section.card h2:first-child { margin-top: 0; }
+
+.lede { margin-top: 0; font-size: 1.05rem; }
+
+.hint { font-size: 0.95rem; color: var(--muted); margin: 4px 0 0; }
+.count { font-weight: 700; color: var(--navy); }
+.meta { font-size: 0.95rem; color: var(--muted); margin: 2px 0 8px; }
+.small { font-size: 0.95rem; }
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 0.95rem;
+}
+
+dl { margin: 10px 0 4px; }
+dt { font-weight: 700; color: var(--navy); margin-top: 14px; }
+dt:first-child { margin-top: 0; }
+dd { margin: 2px 0 0; }
+
+/* ---- Cards, tiles, lists ------------------------------------------------- */
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 16px 0;
+  box-shadow: 0 1px 2px rgba(18, 48, 74, 0.06);
+}
+
+.card.narrow {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media (min-width: 620px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+
+.tile {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.tile:hover, .tile:focus { border-color: var(--navy); color: var(--ink); }
+
+.tile-title { display: block; font-weight: 700; font-size: 1.12rem; color: var(--navy); margin-bottom: 4px; }
+.tile-text { display: block; font-size: 0.98rem; }
+
+.badge {
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.items .card { margin: 0; }
+
+.item h2 { margin-top: 0; }
+.item h2 a { color: var(--navy); text-decoration: none; }
+.item h2 a:hover, .item h2 a:focus { text-decoration: underline; }
+
+/* Unread inbox rows stand out: gold edge, warm tint, bold title. */
+.card.item.unread {
+  border-left: 6px solid var(--gold);
+  background: #fffdf4;
+}
+
+.card.item.unread h2 a { font-weight: 800; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.actions form { margin: 0; }
+
+/* ---- This week strip ------------------------------------------------------ */
+
+.week-strip { border-left: 6px solid var(--gold); }
+.week-strip h2 { margin-top: 0; }
+.week-item { margin: 10px 0; font-size: 1.02rem; }
+.week-item:last-child { margin-bottom: 0; }
+
+/* ---- Directory and request rows ------------------------------------------- */
+
+.dir-row { padding: 14px 18px; margin: 10px 0; }
+.dir-name { font-size: 1.25rem; font-weight: 700; color: var(--navy); margin: 0 0 4px; }
+.dir-name a { color: var(--navy); }
+.dir-line { font-size: 1.05rem; margin: 2px 0; }
+.dir-line a { color: var(--navy); }
+
+.request-row { border-top: 1px solid var(--line); padding: 14px 0; }
+.request-row:first-of-type { border-top: none; padding-top: 4px; }
+
+/* ---- Forms ------------------------------------------------------------------ */
+
+label { display: block; font-weight: 600; margin: 16px 0 6px; color: var(--navy); font-size: 1rem; }
+
+.field { margin: 0 0 6px; }
+.field label { margin-top: 10px; }
+.field:first-child label { margin-top: 0; }
+
+label.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 8px 0;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+label.check input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--navy);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea { line-height: 1.5; }
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--navy);
+}
+
+/* The password-reset form in Users carries class "inline reset"; the
+   inline rules below are its styling. */
+form.inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  vertical-align: middle;
+}
+
+form.inline input[type="password"],
+form.inline input[type="email"],
+form.inline input[type="text"] {
+  width: auto;
+  flex: 1 1 150px;
+  min-height: 44px;
+}
+
+/* ---- Buttons ------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: var(--cream);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  min-height: 48px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover, .btn:focus { background: var(--navy-hover); color: var(--cream); }
+
+.btn.small { padding: 9px 15px; min-height: 44px; font-size: 0.95rem; }
+
+.btn-danger { background: var(--danger); }
+.btn-danger:hover, .btn-danger:focus { background: var(--danger-hover); }
+
+/* ---- Notices -------------------------------------------------------------------- */
+
+.notice, .flash {
+  border-radius: 8px;
+  padding: 13px 15px;
+  margin: 14px 0;
+  font-size: 1rem;
+  background: var(--note-bg);
+  border: 1px solid var(--gold);
+  color: var(--ink);
+}
+
+.flash, .notice.ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+  color: var(--ok-ink);
+}
+
+.notice.error, .errors {
+  background: var(--error-bg);
+  border: 1px solid var(--error-line);
+  color: var(--error-ink);
+  border-radius: 8px;
+  padding: 13px 15px;
+  margin: 14px 0;
+}
+
+.errors p { margin: 4px 0; }
+.errors p:first-child { margin-top: 0; }
+.errors p:last-child { margin-bottom: 0; }
+
+/* ---- Tables ----------------------------------------------------------------------- */
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  margin: 12px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+  font-size: 1rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+thead th {
+  color: var(--navy);
+  background: #f7f3e6;
+  border-bottom: 2px solid var(--gold);
+  font-size: 0.98rem;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+/* ---- Footer -------------------------------------------------------------------------- */
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 26px;
+  font-size: 0.95rem;
+}
+
+.foot a { color: var(--navy); }

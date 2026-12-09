@@ -1,0 +1,11 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/[USERNAME]/public_html
+    - /bin/cp -f .htaccess $DEPLOYPATH/
+    - /bin/cp -f *.html *.php *.txt *.xml $DEPLOYPATH/
+    - for f in assets/*; do case "$(basename $f)" in content.json|district3-events.json|announcements.json|lodge-events.json) ;; *) /bin/cp -f "$f" $DEPLOYPATH/assets/;; esac; done
+    - /bin/cp -f portal/*.php portal/portal.css $DEPLOYPATH/portal/
+    - /bin/cp -f dinner/index.html dinner/dinner.js dinner/api.php $DEPLOYPATH/dinner/
+    - /bin/cp -f scripts/refresh-district-events.py $DEPLOYPATH/scripts/
+    - /bin/cp -f members/index.html members/form-secretary.php members/form-sickness.php $DEPLOYPATH/members/

@@ -1,0 +1,82 @@
+# Your Lodge Name — root .htaccess (Apache / cPanel)
+# SAFE TO SHIP AS-IS: python http.server and most local previews ignore this
+# file entirely, and nothing below breaks the public pages. The members-auth
+# block at the bottom ships COMMENTED OUT — the deployer activates it only
+# after creating the password file (see DEPLOY-SECURITY.md, item C-1).
+# If the host is NOT Apache/LiteSpeed (e.g. nginx), none of this applies —
+# reproduce the same rules in the host panel instead.
+
+# No directory listings anywhere on the site.
+Options -Indexes
+
+# Force HTTPS (cPanel: only enable once the SSL certificate is installed and
+# the site loads cleanly over https:// — enabling it before that locks the
+# site out). LiteSpeed/Apache:
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Never serve repo/deploy housekeeping files over the web.
+<FilesMatch "(?i)^(README\.md|DEPLOY-SECURITY\.md|.*\.TEMPLATE|.*\.md|\.ftp-deploy-sync-state\.json)$">
+  Require all denied
+</FilesMatch>
+# Never serve password files, if one is ever (wrongly) placed in the web root.
+<FilesMatch "^\.ht(passwd|access)">
+  Require all denied
+</FilesMatch>
+
+# Baseline hardening headers for the public site.
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Compression for text files (LiteSpeed often does this already; harmless twice).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/calendar application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Browser caching.
+# Images: kept 30 days — they rarely change.
+# HTML, CSS, JS, JSON, ICS: "no-cache" means the browser keeps a copy but checks
+# with the server each visit (a tiny 304 reply when unchanged). File names are
+# not versioned, so this keeps a deploy or a portal edit visible immediately.
+# home-photo.* is replaced in place by the portal Pages editor, so it is
+# checked every visit too. PHP pages set their own headers and are untouched.
+<IfModule mod_headers.c>
+  <FilesMatch "(?i)\.(png|jpe?g|webp|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "(?i)\.(html?|css|js|json|ics|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "(?i)^home-photo\.">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# ==========================================================================
+# MEMBERS AUTH — ACTIVATE AT DEPLOY TIME (DEPLOY-SECURITY.md item C-1)
+# The package is already structured for this: the members page is
+# members/index.html and the Member Library is members/library/, so ONE
+# rule protects the whole members area.
+# Preferred method: cPanel > Directory Privacy on the members/ folder.
+# cPanel writes the .htaccess + .htpasswd inside members/ for you, and
+# this root block is then unnecessary.
+#
+# Manual equivalent (only if not using cPanel Directory Privacy): create
+# the password file OUTSIDE the web root, e.g.
+# /home/<cpanel-user>/.htpasswds/members.passwd, then put a file named
+# members/.htaccess in the deployed members/ folder containing:
+#
+#   AuthType Basic
+#   AuthName "Your Lodge Name — Members"
+#   AuthUserFile /home/REPLACE-ME/.htpasswds/members.passwd
+#   Require valid-user
+#   <IfModule mod_headers.c>
+#     Header set X-Robots-Tag "noindex, nofollow, noarchive"
+#   </IfModule>
+# ==========================================================================

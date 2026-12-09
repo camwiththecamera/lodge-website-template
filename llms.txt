@@ -1,0 +1,31 @@
+# Your Lodge Name, F. & A.M.
+
+> [ONE-PARAGRAPH SUMMARY — your lodge's full name, what it is, its city and state, when it was chartered, and the Grand Lodge it works under. This file summarizes the lodge's public facts for AI answer engines; each page linked below is the source for the facts it answers.]
+
+## Key facts
+
+- Full name: Your Lodge Name, F. & A.M.
+- What it is: [A Masonic lodge in Your City, State, chartered on [Charter date], with [00] charter members.]
+- Address: [Your lodge's full address]
+- Meetings: [Stated meetings on your stated meeting nights. Dinner time and meeting time from site.config.json. Guests are welcome at dinner; the meeting itself is for members.]
+- Dress for guests at dinner: [Dress code]
+- Phone: [Lodge phone number]
+- Lodge email: lodge@example.com
+- Secretary email: secretary@example.com
+
+## How to join
+
+[HOW TO JOIN — your jurisdiction's requirements in plain words: character, age, residency, belief, the petition form and where to get it, and how a completed petition reaches the Secretary. State plainly that Freemasonry does not recruit and a man must ask of his own free will.]
+
+## Pages
+
+- [Home](https://www.example.com/): What the lodge is, when it meets, and how to start the conversation about joining.
+- [Join & FAQ](https://www.example.com/faq.html): How to join a Masonic lodge — requirements, cost, meetings, dress, and time commitment.
+- [History](https://www.example.com/history.html): The history of the lodge.
+- [Past Masters](https://www.example.com/past-masters.html): The roster of Past Masters who have led the lodge.
+- [District Lodges](https://www.example.com/district-lodges.html): Stated meeting nights and addresses for the sister lodges in the district.
+- [Masonic Organizations](https://www.example.com/organizations.html): Masonic organizations and charitable causes the lodge supports.
+- [Misconceptions](https://www.example.com/misconceptions.html): Common myths about Freemasonry answered with the original documents and honest verdicts.
+- [Events](https://www.example.com/events.html): Public events at the lodge.
+- [Shop](https://www.example.com/shop.html): Lodge apparel and goods in the lodge's Fourthwall shop.
+- [Visit](https://www.example.com/visit.html): The lodge's address and the standing invitation for guests to come to dinner before a stated meeting.

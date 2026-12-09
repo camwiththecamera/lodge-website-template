@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members Hub | Your Lodge Name, Your City</title>
+<link rel="canonical" href="https://www.example.com/members/">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Members hub for Your Lodge Name, F. &amp; A.M., Your City, Florida: Grand Lodge resources, Secretary contact forms, sickness and distress reports, Masonic education, and the Member Library.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* Page-local styles only; shared look lives in assets/style.css */
+  main{font-size:1.06rem;line-height:1.55}
+  main .btn{min-height:48px}
+  main h2{font-size:1.45rem;line-height:1.25}
+  .tiles{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0 4px}
+  @media(min-width:700px){.tiles{grid-template-columns:1fr 1fr}}
+  .tile{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:14px 18px;background:#fff;border:1px solid var(--navy-25);border-top:5px solid var(--gold);border-radius:8px;text-decoration:none}
+  .tile b{color:var(--navy);font-size:1.18rem;line-height:1.25}
+  .tile span{color:var(--ink);font-size:.98rem;line-height:1.35}
+  form.spec label{display:block;font-weight:600;color:var(--navy);margin:18px 0 6px}
+  form.spec input[type="text"],form.spec input[type="email"],form.spec select,form.spec textarea{width:100%;padding:13px;border:1px solid rgba(17,17,17,.35);border-radius:6px;font-size:1rem;font-family:inherit}
+  form.spec textarea{min-height:110px}
+  form.spec .btn{width:100%;min-height:52px;margin-top:12px}
+  .checkrow{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+  .checkrow input{margin-top:5px}
+  .checkrow label{margin:0;font-weight:400;color:var(--ink)}
+  .shelf{margin:34px 0 8px}
+  .doc{margin:14px 0}
+  .doc h3{margin:.2em 0 .3em}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <img class="seal" data-config-src="seals.onDark" src="../assets/omega-seal-cream-280.png" width="280" height="280" alt="Seal of Your Lodge Name">
+  <p class="lodge-name" data-config="lodgeName">Your Lodge Name</p>
+  <p class="lodge-sub"><span data-config="jurisdiction">F. &amp; A.M.</span> &middot; <span data-config="city">Your City</span>, <span data-config="stateLong">Florida</span></p>
+  <nav class="main" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../faq.html">Join &amp; FAQ</a>
+    <a href="../history.html">History</a><a href="../past-masters.html">Past Masters</a>
+    <a href="../misconceptions.html">Misconceptions</a>
+    <a href="../events.html">Events</a><a href="../district-lodges.html">District Lodges</a><a href="../organizations.html">Masonic Organizations</a>
+    <a href="../shop.html">Shop</a>
+    <a href="../visit.html">Visit</a>
+    <a href="index.html" aria-current="page">Members</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Members Hub</h1>
+    <p>Brothers of <span data-config="lodgeName">Your Lodge Name</span>: Grand Lodge
+    resources, Secretary forms, sickness &amp; distress reports, education,
+    and the Member Library, all in one place.</p>
+
+    <!-- ============================================================
+         ACCESS CONTROL — THERE IS NO GATE IN THIS FILE, ON PURPOSE.
+         A password check written in HTML/JavaScript protects nothing:
+         the full hub is in the page source and every library file has
+         its own direct URL. The real gate is server-side authentication
+         set at deploy time (cPanel Directory Privacy / .htpasswd over
+         the whole members/ folder — this page AND the library inside
+         it). See DEPLOY-SECURITY.md,
+         item C-1. Do not re-add a client-side "gate" here — a fake gate
+         is worse than none, because it teaches members the page is
+         protected when it is not. The gate is LIVE in production
+         (Directory Privacy over the whole members/ folder). Note there
+         is no in-page sign out with server basic auth: a member signs
+         out by closing the browser. Real per-member accounts with a
+         sign out button live in the portal (portal/), the long-term
+         replacement for the shared login.
+         ============================================================ -->
+    <section class="card" aria-label="Members area access">
+      <h2>Members Area</h2>
+      <p>This area is for members of Your Lodge Name, and it sits behind
+      the lodge login &mdash; you are seeing it because you signed in. If you
+      are a member and need the login, ask the Secretary.</p>
+      <p class="small">Signing out: this login has no sign out button. To sign
+      out, close the browser tab or the browser app and the login is
+      forgotten.</p>
+    </section>
+
+    <div id="hub">
+
+      <nav class="tiles" aria-label="Hub quick links">
+        <a class="tile" href="../dinner/"><b>Dinner Board</b><span>Meeting dinners and the bring-list.</span></a>
+        <a class="tile" href="#secretary"><b>Send to the Secretary</b><span>Questions, paperwork, address changes.</span></a>
+        <a class="tile" href="#sickness-distress"><b>Sickness &amp; Distress</b><span>Report a brother or family in need.</span></a>
+        <a class="tile" href="#library"><b>Member Library</b><span>Books and lodge documents.</span></a>
+        <a class="tile" data-config-href="shopUrl" href="https://your-lodge-shop.fourthwall.com"><b>Lodge Shop</b><span>Apparel and lodge goods.</span></a>
+        <a class="tile" href="https://example.com:2096/"><b>Lodge Email</b><span>Sign in to your @example.com mailbox.</span></a>
+        <a class="tile" href="#amity"><b>Amity</b><span>Travel and recognition app.</span></a>
+        <a class="tile" href="#grand-lodge"><b>Grand Lodge</b><span>Digest, forms, and courses.</span></a>
+      </nav>
+
+      <h2>Quick Launch</h2>
+      <div class="grid">
+
+        <section class="card" id="amity">
+          <h3>Amity &mdash; Travel &amp; Recognition</h3>
+          <p>The app for Masonic recognition and travel: find lodges, check recognition
+          and your membership status, and log your visits before you travel.</p>
+          <p>
+            <a class="btn" data-config-href="amityGooglePlayUrl" href="https://play.google.com/store/apps/details?id=com.copiri.amity">Get Amity for Android (Google Play)</a>
+          </p>
+          <p class="small">On an iPhone or iPad: search &ldquo;Amity&rdquo; in the App Store
+          (by Copiri, Inc., free). <a href="https://amity.copiri.com/faq.html">Amity FAQ</a>.</p>
+        </section>
+
+        <section class="card" id="grand-lodge">
+          <h3>Grand Lodge of Florida</h3>
+          <p>Official Grand Lodge resources, each link going straight to the page or document it names:</p>
+          <ul>
+            <li><strong>Digest of Masonic Law of Florida</strong>, the governing law of the Craft in Florida:
+            <a data-config-href="grandLodge.digestUrl" href="https://www.grandlodgefl.com/wp-content/uploads/2022/01/All-2021-Digest-1.pdf">Read the Digest of Masonic Law (PDF)</a>
+            (Part 1 is also in the <a href="#library">Member Library</a> below.)</li>
+            <li><strong>MLT and Master Mason training courses</strong>:
+            <a data-config-href="grandLodge.educationUrl" href="https://www.grandlodgefl.com/glf-education/">Open the Grand Lodge education page (MLT &amp; Master Mason courses)</a></li>
+            <li><strong>Floor Work Manual</strong>: no Grand Lodge download; the lodge&rsquo;s copy is in the <a href="#library">Member Library</a> below, members only.</li>
+            <li><strong>Grand Lodge forms</strong>, including the petition (Form GL-601):
+            <a data-config-href="grandLodge.formsUrl" href="https://www.grandlodgefl.com/forms/">Open the Grand Lodge forms page</a></li>
+            <li><strong>Grand Lodge Digital Library</strong>, official publications in a flip-book reader:
+            <a data-config-href="grandLodge.digitalLibraryUrl" href="http://library.grandlodgefl.com/bookcase/jzurp/">Open the Grand Lodge Digital Library</a></li>
+          </ul>
+        </section>
+
+        <section class="card" id="dinner-board">
+          <h3>Dinner Board</h3>
+          <p>Dinner runs before every stated meeting ([Your stated meeting nights]).
+          Claim what you will bring, and see what is still needed.</p>
+          <p><a class="btn" href="../dinner/">Open the Dinner Board</a></p>
+        </section>
+
+        <section class="card" id="lodge-shop">
+          <h3>Lodge Shop</h3>
+          <p>Lodge apparel and goods from the <span data-config="lodgeName">Your Lodge Name</span> shop
+          on Fourthwall. Sales support the lodge.</p>
+          <p><a class="btn" data-config-href="shopUrl" href="https://your-lodge-shop.fourthwall.com">Open the Lodge Shop (on Fourthwall)</a></p>
+        </section>
+
+        <section class="card" id="lodge-email">
+          <h3>Lodge Email Sign-In</h3>
+          <p>Brothers with their own lodge mailbox (<strong>name@example.com</strong>) sign in
+          through the domain webmail with their own address and password. The lodge&rsquo;s
+          shared inbox stays at lodge@example.com.</p>
+          <p><a class="btn" href="https://example.com:2096/">Sign in to lodge webmail</a></p>
+        </section>
+
+        <section class="card" id="lodge-portal">
+          <h3>Lodge Portal</h3>
+          <p>Officers and members with a portal account: announcements, the lodge
+          directory, dinner planning, and the inbox live in the portal.</p>
+          <p><a class="btn" href="../portal/login.php">Open the Lodge Portal</a></p>
+        </section>
+
+      </div>
+
+      <section class="card" id="secretary">
+        <h2>Send to the Secretary</h2>
+        <p>Questions, paperwork, or address changes: send them to the Lodge Secretary at
+        <span data-config="secretaryEmail">secretary@example.com</span>.</p>
+        <form class="spec" action="form-secretary.php" method="post" aria-label="Send to the Secretary">
+          <p class="sent-note" id="sent-secretary" hidden><strong>Sent.</strong> Your message has been emailed to the Lodge Secretary.</p>
+          <p style="display:none" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+          <label for="sec-name">Your name</label>
+          <input type="text" id="sec-name" name="name" autocomplete="name" required>
+          <label for="sec-email">Your email</label>
+          <input type="email" id="sec-email" name="email" autocomplete="email" required>
+          <label for="sec-subject">Subject (what your message is about)</label>
+          <input type="text" id="sec-subject" name="subject">
+          <label for="sec-message">Your message</label>
+          <textarea id="sec-message" name="message" required></textarea>
+          <p class="small">Attachments: this form takes <strong>no file attachments</strong>.
+          Petitions, certificates, and other lodge documents go to the Secretary in
+          person, at a stated meeting, or by ordinary email from your own email
+          account.</p>
+          <p><button class="btn" type="submit">Send to the Secretary</button></p>
+        </form>
+      </section>
+
+      <section class="card" id="sickness-distress">
+        <h2>Sickness &amp; Distress</h2>
+        <p>Know a Brother, a widow, or a family member who is sick or in distress?
+        Report it here. Reports go to the Secretary, and the form lets you flag
+        anything that cannot wait for the next meeting.</p>
+        <form class="spec" action="form-sickness.php" method="post" aria-label="Sickness and distress report">
+          <p class="sent-note" id="sent-sickness" hidden><strong>Sent.</strong> Your report has been emailed to the Lodge Secretary.</p>
+          <p style="display:none" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+          <label for="sd-who">Who is sick or in distress?</label>
+          <input type="text" id="sd-who" name="who" required>
+          <label for="sd-situation">What is the situation? (a few sentences is enough)</label>
+          <textarea id="sd-situation" name="situation" required></textarea>
+          <p class="small"><strong>Keep this brief, and keep private detail out of it.</strong>
+          Do not include diagnoses, medications, hospital or room details, or anything
+          the Brother or family has not agreed to share. This report is delivered by
+          email, which is not a confidential channel &mdash; give the Secretary just
+          enough to act, and he will phone you for the rest.</p>
+          <fieldset class="spec-fieldset">
+            <legend>What do they need?</legend>
+            <div class="checkrow"><input type="checkbox" id="sd-visit" name="need[]" value="visit"><label for="sd-visit">A visit</label></div>
+            <div class="checkrow"><input type="checkbox" id="sd-call" name="need[]" value="call"><label for="sd-call">A phone call</label></div>
+            <div class="checkrow"><input type="checkbox" id="sd-meals" name="need[]" value="meals"><label for="sd-meals">Meals</label></div>
+            <div class="checkrow"><input type="checkbox" id="sd-ride" name="need[]" value="ride"><label for="sd-ride">A ride (to lodge, appointments, or errands)</label></div>
+            <div class="checkrow"><input type="checkbox" id="sd-other" name="need[]" value="other"><label for="sd-other">Something else &mdash; describe it above</label></div>
+          </fieldset>
+          <label for="sd-urgent">Is this urgent (needed before the next stated meeting)?</label>
+          <select id="sd-urgent" name="urgent">
+            <option value="no">No</option>
+            <option value="yes">Yes &mdash; please act before the next meeting</option>
+          </select>
+          <label for="sd-reporter-name">Your name (reporter)</label>
+          <input type="text" id="sd-reporter-name" name="reporter_name" autocomplete="name" required>
+          <label for="sd-reporter-contact">Your phone or email (so the Secretary can follow up)</label>
+          <input type="text" id="sd-reporter-contact" name="reporter_contact" autocomplete="email" required>
+          <p><button class="btn" type="submit">Report Sickness &amp; Distress</button></p>
+        </form>
+      </section>
+
+      <section class="card" id="education">
+        <h2>Masonic Education</h2>
+        <p>Established, public programs and shows. No ritual content, nothing that belongs in a tyled lodge.</p>
+        <ul>
+          <li><strong>Scottish Rite Master Craftsman program</strong>: the Southern Jurisdiction&rsquo;s study program, online at the
+          <a data-config-href="masterCraftsmanUrl" href="https://mastercraftsmancollege.org/">Master Craftsman Online College</a>.</li>
+          <li><strong>Grand Lodge of Florida education modules</strong>: MLT and Master Mason courses, on the
+          <a data-config-href="grandLodge.educationUrl" href="https://www.grandlodgefl.com/glf-education/">Grand Lodge education page</a>.</li>
+          <li><a href="https://wcypodcast.com/">Whence Came You?</a> Weekly Masonic research and discussion podcast, hosted by Robert Johnson.</li>
+          <li><a href="https://themasonicroundtable.com/">The Masonic Roundtable</a> Weekly panel show on Masonic news and scholarship, running since 2014.</li>
+          <li><a data-config-href="tylersPlacePodcastUrl" href="https://www.spreaker.com/podcast/tyler-s-place-podcast--1541072">Tyler&rsquo;s Place Podcast</a> The official podcast of the Supreme Council, Scottish Rite, Southern Jurisdiction.</li>
+        </ul>
+        <p class="small">Suggestions for additions go to the Secretary.</p>
+      </section>
+
+      <!-- ================= MARKETING COMMITTEE ================= -->
+      <h2 class="shelf" id="marketing">Marketing Committee</h2>
+      <p>The committee&rsquo;s toolbox: leads, the lodge shop, brand rules, and event resources.</p>
+
+      <div class="grid">
+
+        <section class="card" id="marketing-leads-tracker">
+          <h3>Leads Tracker</h3>
+          <p>Track ad leads through the membership cycle: who has been called, emailed, and invited.</p>
+          <p><a class="btn" data-config-href="marketing.leadsTrackerUrl" href="#">Open the Leads Tracker</a></p>
+        </section>
+
+        <section class="card" id="marketing-leads-sheet">
+          <h3>Leads Spreadsheet</h3>
+          <p><a class="btn" data-config-href="marketing.leadsSheetUrl" href="#">Open the Leads Spreadsheet</a></p>
+        </section>
+
+        <section class="card" id="marketing-shop">
+          <h3>Lodge Shop</h3>
+          <p><a class="btn" data-config-href="shopUrl" href="https://your-lodge-shop.fourthwall.com">Open the Lodge Shop (on Fourthwall)</a></p>
+        </section>
+
+        <section class="card" id="marketing-brand-guide">
+          <h3>Brand Guide</h3>
+          <p>Colors, seal, and design rules. Read it before anything goes out under the lodge&rsquo;s name.</p>
+          <p><a class="btn" data-config-href="marketing.brandGuideUrl" href="#">Open the Brand Guide (PDF)</a></p>
+        </section>
+
+        <section class="card" id="marketing-reel-questions">
+          <h3>Reel Question Card</h3>
+          <p><a class="btn" data-config-href="marketing.reelQuestionCardUrl" href="#">Open the Reel Question Card (PDF)</a></p>
+        </section>
+
+        <section class="card" id="marketing-open-house">
+          <h3>Open House Program</h3>
+          <p><a class="btn" data-config-href="marketing.openHouseAgendaUrl" href="#">Download the Open House Agenda (Word)</a></p>
+        </section>
+
+        <section class="card" id="marketing-facebook">
+          <h3>Lodge Facebook Page</h3>
+          <p><span data-config="marketing.facebookPageName">Your Lodge No 000 F &amp; A M</span>, the lodge&rsquo;s public Facebook page.</p>
+          <p><a class="btn" data-config-href="marketing.facebookPageUrl" href="https://www.facebook.com/Your Lodge380FAM">Open the Facebook Page</a></p>
+        </section>
+
+      </div>
+
+      <section class="card" id="marketing-events">
+        <h2>Committee Events</h2>
+        <h3>Confirmed &mdash; coming up</h3>
+        <ul>
+          <li><strong data-config="events.marketBooth.title">[Event title]</strong> &mdash;
+          <span data-config="events.marketBooth.date">[Event date]</span></li>
+          <li><strong data-config="events.raffleDrawing.title">[Event title]</strong> &mdash;
+          <span data-config="events.raffleDrawing.date">[Event date]</span>,
+          <span data-config="events.raffleDrawing.location">at the lodge</span>
+          (<span data-config="events.raffleDrawing.note">a stated meeting night</span>)</li>
+          <li><strong data-config="events.wreathsAcrossAmerica.title">[Event title]</strong> &mdash;
+          <span data-config="events.wreathsAcrossAmerica.date">[Event date]</span>,
+          <span data-config="events.wreathsAcrossAmerica.time">9:00 a.m.</span>,
+          <span data-config="events.wreathsAcrossAmerica.location">[Event location]</span></li>
+          <li><strong data-config="events.installation.title">[Event title]</strong> &mdash;
+          <span data-config="events.installation.date">[Event date]</span>, at the lodge;
+          meal <span data-config="events.installation.mealTime">6:00 p.m.</span>,
+          installation <span data-config="events.installation.ceremonyTime">7:00 p.m.</span>, open to the public</li>
+          <li><strong data-config="events.committeeMeeting.title">[Event title]</strong> &mdash;
+          <span data-config="events.committeeMeeting.date">[Event date]</span>,
+          <span data-config="events.committeeMeeting.time">1:00 p.m.</span>
+          (<span data-config="events.committeeMeeting.recurrence">first Sunday of every month</span>)</li>
+        </ul>
+        <h3>Potential &mdash; ideas under consideration, not scheduled</h3>
+        <p class="small">Nothing in this list is on the calendar. Each idea happens only
+        if the committee takes it up and schedules it.</p>
+        <ul>
+          <li>Weekly candidate Open House, run on the GLMRP agenda</li>
+          <li>Future lodge booth events</li>
+          <li>Lodge open house / community night</li>
+        </ul>
+      </section>
+
+      <!-- ================= MEMBER LIBRARY ================= -->
+      <h2 class="shelf" id="library">Member Library</h2>
+      <p>Documents the lodge keeps for its members, each labeled in plain English.</p>
+
+      <!-- TEMPLATE: one card per book in members/library/. Upload the book
+           first (portal -> Library), then copy a card below and point its
+           link at the uploaded file name. Controlled material (for example
+           floor work) belongs ONLY in this members area, behind the login. -->
+
+      <section class="card doc">
+        <h3><a href="library/[BOOK-FILE-NAME.pdf]">[BOOK TITLE]</a></h3>
+        <p>[WHAT THIS BOOK IS — one or two plain sentences: what it covers and when a brother would open it.]</p>
+      </section>
+
+      <section class="card doc">
+        <h3><a href="library/[BOOK-FILE-NAME.pdf]">[BOOK TITLE]</a></h3>
+        <p>[WHAT THIS BOOK IS]</p>
+      </section>
+
+    </div><!-- /#hub -->
+  </div>
+</main>
+
+<footer class="site">
+  <img class="seal" data-config-src="seals.onDark" src="../assets/omega-seal-cream-280.png" width="280" height="280" alt="Seal of Your Lodge Name">
+  <p><strong data-config="lodgeName">Your Lodge Name</strong>, <span data-config="jurisdiction">F. &amp; A.M.</span><br>
+  <span data-config="address">[Your lodge's full address]</span><br>
+  Chartered <span data-config="charteredDate">[Charter date]</span></p>
+  <p class="small">Members hub &mdash; for members of Your Lodge Name.</p>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script>
+(function(){var q=new URLSearchParams(location.search).get('sent');if(!q)return;var n=document.getElementById('sent-'+q);if(n){n.hidden=false;}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* Your Lodge Name — shared stylesheet.
+   Brand: Lodge Navy #12304A, Masonic Gold #D4AF37, Lodge Cream #F3EEE0, black #111111.
+   White (#fff) is an approved light ground per the brand guide. No other colors.
+   Gold is an accent only — never a background for body text. Values below are the
+   fallback; site.config.json colors override these variables at runtime (config.js). */
+:root{--navy:#12304A;--gold:#D4AF37;--cream:#F3EEE0;--black:#111111;--ink:#111111;
+  --navy-25:rgba(18,48,74,.25);--navy-18:rgba(18,48,74,.18);
+  --gold-18:rgba(212,175,55,.18);--ink-35:rgba(17,17,17,.35);--ink-72:rgba(17,17,17,.72)}
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--cream)}
+/* Type scale — one system on every page: 2rem / 1.45rem / 1.18rem, serif display, sans body */
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);letter-spacing:.02em;line-height:1.25}
+h1{font-size:2rem;margin:.55em 0 .45em}
+h2{font-size:1.45rem;margin:.65em 0 .4em}
+h3{font-size:1.18rem;margin:.7em 0 .35em}
+h4{font-size:1rem;margin:.8em 0 .3em}
+a{color:var(--navy)}
+a:hover{text-decoration-thickness:2px}
+/* Focus ring: navy on light grounds (gold on cream is only 1.8:1 — too faint to see);
+   gold is kept only on the dark navy grounds, where it measures 6.45:1 */
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+header.site :focus-visible,footer.site :focus-visible,.hero :focus-visible{outline-color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+/* Readability: keep body-text lines to a comfortable reading length on wide screens */
+main p,main li{max-width:70ch}
+/* Standalone links that sit in their own paragraph in a card (not links inside a
+   sentence) get a full-size tap target */
+a.card-link{display:inline-block;padding:11px 2px;min-height:44px}
+/* Header — navy ground, cream seal (everyday dark-background version).
+   Seal clear space: no text or rule within ~the height of the seal's letter G;
+   the margins on img.seal and .lodge-name hold that space. No effects on the seal, ever. */
+header.site{background:var(--navy);color:var(--cream);text-align:center;padding:28px 16px 0}
+header.site img.seal{width:140px;min-width:96px;display:block;margin:0 auto}
+header.site .lodge-name{font-family:Georgia,serif;font-size:1.9rem;margin:14px 0 2px;color:var(--cream)}
+header.site .lodge-sub{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0 0 16px}
+nav.main{background:rgba(17,17,17,.18);padding:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px}
+nav.main a{color:var(--cream);text-decoration:none;font-weight:600;font-size:.95rem;display:inline-block;padding:12px 12px;min-height:44px;border-radius:4px}
+nav.main a:hover,nav.main a:focus{color:var(--gold);text-decoration:underline}
+nav.main a[aria-current="page"]{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+/* Hero — navy ground, cream text; seals inside a hero follow the same clear-space rule */
+.hero{background:var(--navy);color:var(--cream);text-align:center;padding:36px 20px 44px}
+.hero.inset{border-radius:8px;margin:0 0 18px}
+.hero img.seal{width:140px;min-width:96px;display:block;margin:0 auto 14px}
+.hero h1,.hero h2{color:var(--cream)}
+.hero h1{font-size:2.1rem;margin:.2em 0}
+.hero p{max-width:640px;margin:0 auto 18px}
+/* Buttons — gold fill is the single accent CTA (navy bold text, ~6.4:1 contrast);
+   one solid gold button per card/section, secondary actions use an outline variant. */
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:1rem;font-family:inherit;padding:13px 26px;min-height:44px;border:2px solid var(--gold);border-radius:6px;text-decoration:none;margin:6px;cursor:pointer;max-width:100%;text-align:center;transition:background .15s ease,color .15s ease}
+.btn:hover,.btn:focus{background:var(--navy);color:var(--gold);text-decoration:none}
+.btn.outline{background:transparent;color:var(--cream);border:2px solid var(--gold)}
+.btn.outline:hover,.btn.outline:focus{background:var(--gold);color:var(--navy)}
+.btn.outline-dark{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn.outline-dark:hover,.btn.outline-dark:focus{background:var(--navy);color:var(--cream)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:disabled:hover{background:var(--gold);color:var(--navy)}
+main{padding:28px 0 48px}
+.card{background:#fff;border:1px solid var(--navy-25);border-top:4px solid var(--gold);border-radius:8px;padding:22px;margin:18px 0}
+.card>:first-child{margin-top:0}
+.card>:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin:18px 0}
+.grid .card{margin:0}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+/* [TO CONFIRM] marker — must wrap: long markers overflow a phone viewport if kept nowrap */
+.confirm{background:var(--gold-18);border:1px dashed var(--gold);color:var(--navy);padding:2px 8px;border-radius:4px;font-weight:700;font-size:.9em}
+.verdict{display:inline-block;background:var(--navy);color:var(--cream);padding:3px 12px;border-radius:20px;font-size:.85rem;font-weight:700}
+.myth{border-bottom:1px solid var(--navy-25);padding:22px 0}
+.myth h2{margin-top:0}
+.myth>:last-child{margin-bottom:0}
+/* Footer — navy ground, cream seal at 112px (above the 96px screen minimum, with clear space below it) */
+footer.site{background:var(--navy);color:var(--cream);text-align:center;padding:32px 16px;font-size:.92rem}
+footer.site img.seal{width:112px;display:block;margin:0 auto 12px}
+footer.site a{color:var(--gold);display:inline-block;padding:11px 6px;min-height:44px}
+footer.site .small{color:rgba(243,238,224,.78)}
+.small{font-size:.88rem;color:var(--ink-72)}
+.address-lines{font-size:1.2rem}
+details{margin:10px 0;padding:2px 0 12px;border-bottom:1px solid var(--navy-18)}
+summary{font-weight:700;color:var(--navy);cursor:pointer;font-size:1.05rem;padding:12px 0;min-height:44px}
+/* "Jump to" anchor navs (members hub, misconceptions claims list): full-size tap targets */
+nav[aria-label="On this page"] a,nav[aria-label="Claims on this page"] a{display:inline-block;padding:11px 8px;min-height:44px}
+/* Members form specs: every field and checkbox row is comfortably tappable */
+form.spec input,form.spec select,form.spec textarea{min-height:44px}
+form.spec label{display:block;font-weight:600;color:var(--navy);margin:18px 0 6px}
+form.spec input[type="text"],form.spec input[type="email"],form.spec input[type="tel"],form.spec select,form.spec textarea{width:100%;padding:13px;border:1px solid var(--ink-35);border-radius:6px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+form.spec textarea{min-height:110px}
+form.spec .checkrow{min-height:44px;align-items:center}
+form.spec .checkrow input[type="checkbox"]{width:22px;height:22px;flex:0 0 auto;margin:0}
+.spec-fieldset{border:1px solid var(--navy-25);border-radius:6px;margin:14px 0}
+.spec-fieldset legend{font-weight:600;color:var(--navy);padding:0 6px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--navy-18)}
+/* Phone width: tighten the scale and padding, keep tap targets, nothing overflows */
+@media(max-width:600px){
+  h1{font-size:1.7rem}
+  .hero h1{font-size:1.75rem}
+  header.site{padding:18px 10px 0}
+  header.site .lodge-name{font-size:1.35rem;margin:8px 0 0}
+  header.site .lodge-sub{font-size:.72rem;margin-bottom:8px}
+  header.site img.seal{width:96px;min-width:96px}
+  .hero img.seal{width:120px}
+  .card{padding:18px 16px}
+  .btn{padding:12px 20px}
+  main{padding:20px 0 36px}
+  th,td{padding:8px 6px}
+  nav.main{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:6px 8px;gap:0 2px;scrollbar-width:none}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{flex:0 0 auto;padding:10px 9px;font-size:.92rem;white-space:nowrap}
+}
+
+/* ---------- Visual design pass ----------
+   Section rhythm so long pages read as designed sections rather than
+   walls of text: numbered steps, icon badges, photo slots, two-column
+   bands, impact chips, a wave divider echoing the seal, card-treated
+   myths with the sourced documents a tap away, the FAQ myth list, the
+   organizations acts list, and zebra striping for tables. Brand
+   palette only; gold stays an accent, never a text background. */
+.icon-badge{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--navy);border:2px solid var(--gold);margin:2px 0 10px}
+.icon-badge svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.steps{list-style:none;counter-reset:step;margin:16px 0 4px;padding:0}
+.steps li{counter-increment:step;position:relative;padding:8px 0 8px 64px;min-height:52px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:2px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
+.steps li strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;color:var(--navy)}
+.photo-slot{background:#E9E1CB;border:1px solid var(--navy-25);border-top:4px solid var(--gold);border-radius:8px;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center}
+.photo-slot img{width:96px;height:96px}
+.photo-slot p{margin:0;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+.photo-slot p span{display:block;margin-top:4px;font-size:.9rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-72)}
+.two-col{display:grid;grid-template-columns:1fr;gap:20px;align-items:stretch}
+@media(min-width:760px){.two-col{grid-template-columns:1.15fr .85fr}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:4px auto 0}
+.chips>span{border:1.5px solid var(--gold);color:var(--cream);border-radius:999px;padding:8px 16px;font-size:.92rem;font-weight:600}
+.wave-strip{display:block;width:calc(100% + 40px);height:26px;margin:22px -20px -44px}
+.myth{background:#fff;border:1px solid var(--navy-25);border-top:4px solid var(--gold);border-radius:8px;padding:22px;margin:0 0 20px}
+.myth details{border-bottom:none;margin:10px 0 0;padding-bottom:0}
+.myth details summary{font-size:1rem}
+.myth .plain{font-size:1.04rem}
+.verdict.sm{font-size:.8rem;padding:2px 10px}
+.myth-list{list-style:none;margin:12px 0 0;padding:0}
+.myth-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 0;border-bottom:1px solid var(--navy-18)}
+.myth-list li:last-child{border-bottom:none}
+.myth-list a{font-weight:600}
+.myth-list .verdict{margin-left:auto}
+.acts{list-style:none;margin:14px 0 4px;padding:0}
+.acts li{position:relative;padding:7px 0 7px 34px;border-bottom:1px solid var(--gold-18)}
+.acts li:last-child{border-bottom:none}
+.acts li::before{content:"";position:absolute;left:2px;top:11px;width:17px;height:17px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8821F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E")}
+table tr:nth-child(even) td{background:rgba(18,48,74,.045)}
+@media(max-width:600px){.myth{padding:18px 16px}}
+
+/* District 3 events: grouped by date, compact rows */
+.d3-group{margin:0 0 10px}
+.d3-date{font-size:1.02rem;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin:16px 0 4px}
+.d3-row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--navy-25)}
+.d3-group .d3-row:last-child{border-bottom:none}
+.d3-time{flex:0 0 92px;font-weight:700;font-size:.92rem;white-space:nowrap}
+.d3-tz{font-weight:400;font-size:.8rem;color:#555}
+.d3-what{flex:1;font-size:.98rem}
+.d3-type{color:#555;font-size:.88rem}
+.d3-add{flex:0 0 auto;font-size:.85rem;font-weight:600;white-space:nowrap}

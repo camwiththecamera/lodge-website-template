@@ -1,0 +1,109 @@
+{
+  "address": "[Your lodge's full address]",
+  "addressStreet": "[Street address]",
+  "amityGooglePlayUrl": "https://play.google.com/store/apps/details?id=com.copiri.amity",
+  "charterMembers": "[00]",
+  "charteredDate": "[Charter date]",
+  "city": "Your City",
+  "colors": {
+    "black": "#111111",
+    "cream": "#F3EEE0",
+    "gold": "#D4AF37",
+    "navy": "#12304A"
+  },
+  "districtCalendar": {
+    "ics": "district3-events.ics"
+  },
+  "events": {
+    "committeeMeeting": {
+      "date": "[Event date]",
+      "recurrence": "[Event recurrence]",
+      "time": "[Event time]",
+      "title": "[Event title]"
+    },
+    "installation": {
+      "ceremonyTime": "[Event time]",
+      "date": "[Event date]",
+      "mealTime": "[Event time]",
+      "openToPublic": true,
+      "title": "[Event title]"
+    },
+    "marketBooth": {
+      "date": "[Event date]",
+      "title": "[Event title]"
+    },
+    "raffleDrawing": {
+      "date": "[Event date]",
+      "location": "[Event location]",
+      "note": "[Event note]",
+      "title": "[Event title]"
+    },
+    "wreathsAcrossAmerica": {
+      "date": "[Event date]",
+      "location": "[Event location]",
+      "time": "[Event time]",
+      "title": "[Event title]"
+    }
+  },
+  "grandLodge": {
+    "digestUrl": "https://www.grandlodgefl.com/wp-content/uploads/2022/01/All-2021-Digest-1.pdf",
+    "digitalLibraryUrl": "http://library.grandlodgefl.com/bookcase/jzurp/",
+    "educationUrl": "https://www.grandlodgefl.com/glf-education/",
+    "formsUrl": "https://www.grandlodgefl.com/forms/"
+  },
+  "joinMotto": "To be one, ask one — 2B1ASK1",
+  "jurisdiction": "F. & A.M.",
+  "lodgeEmail": "lodge@example.com",
+  "lodgeEmailUrl": "https://example.com:2096/",
+  "lodgeName": "Your Lodge Name",
+  "lodgeNameFull": "Your Lodge Name, F. & A.M.",
+  "marketing": {
+    "brandGuideUrl": "",
+    "facebookPageName": "[Your Facebook page name]",
+    "facebookPageUrl": "",
+    "leadsSheetUrl": "",
+    "leadsTrackerUrl": "",
+    "openHouseAgendaUrl": "",
+    "reelQuestionCardUrl": ""
+  },
+  "masterCraftsmanUrl": "https://mastercraftsmancollege.org/",
+  "meetingInfo": {
+    "dinnerTime": "[6:00 P.M.]",
+    "dress": "[Dress code for guests]",
+    "meetingTime": "[7:00 P.M.]",
+    "statedMeetings": "[Your stated meeting nights]"
+  },
+  "parentLodge": "[Parent Lodge Name No. 000]",
+  "petitionUrl": "https://www.grandlodgefl.com/wp-content/uploads/2026/09/GL-601-PETITION-FOR-THE-DEGREES-OF-FREEMASONRY-updated-September-2026.pdf",
+  "phone": "[Lodge phone number]",
+  "requirements": {
+    "age": "18 or older",
+    "belief": "a belief in a Supreme Being",
+    "residency": "have lived in Florida for at least a year — military members are the exception to the residency wait",
+    "timeCommitment": "a few hours a week"
+  },
+  "seals": {
+    "onDark": "assets/omega-seal-cream-transparent.png",
+    "onDarkFormal": "assets/omega-seal-gold-transparent.png",
+    "onLight": "assets/omega-seal-navy-transparent.png"
+  },
+  "secretaryEmail": "secretary@example.com",
+  "shop": {
+    "apiBase": "https://storefront-api.fourthwall.com/v1",
+    "collection": "all",
+    "currency": "USD",
+    "domain": "",
+    "storefrontToken": ""
+  },
+  "shopProductCount": "0",
+  "shopUrl": "",
+  "state": "FL",
+  "stateLong": "Florida",
+  "tagline": "[Your lodge tagline]",
+  "testimonialVideos": [],
+  "tylersPlacePodcastUrl": "https://www.spreaker.com/podcast/tyler-s-place-podcast--1541072",
+  "zip": "[ZIP]",
+  "analytics": {
+    "measurementId": ""
+  }
+}

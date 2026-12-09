@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinner Board | Your Lodge Name, Your City</title>
+<meta name="description" content="The Your Lodge Name dinner board: see what each stated meeting dinner still needs and claim an item by entering your name.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.example.com/dinner/">
+<meta property="og:title" content="Dinner Board | Your Lodge Name, Your City">
+<meta property="og:description" content="See what each lodge dinner still needs and claim an item by entering your name.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.example.com/dinner/">
+<meta property="og:image" content="https://www.example.com/assets/omega-seal-navy-transparent.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dinner Board | Your Lodge Name, Your City">
+<meta name="twitter:description" content="See what each lodge dinner still needs and claim an item by entering your name.">
+<meta name="twitter:image" content="https://www.example.com/assets/omega-seal-navy-transparent.png"><link rel="stylesheet" href="../assets/style.css">
+<style>
+.hp{display:none}
+.board-status{margin:14px 0 0}
+.board-status:empty{display:none}
+.board-status{background:var(--gold-18);border:1px dashed var(--gold);color:var(--navy);padding:10px 14px;border-radius:6px;font-weight:600}
+#next-dinner{text-align:left}
+#next-dinner h3{color:var(--cream)}
+#next-dinner .small{color:rgba(243,238,224,.85)}
+#next-dinner .next-date{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;color:var(--gold);margin:.1em 0 .3em}
+#next-dinner .next-note{font-weight:600}
+.needed-list{margin:.2em 0 1em;padding-left:1.3em;font-size:1.05rem}
+.dinner-note{font-weight:600;color:var(--navy)}
+.slot-list{margin-top:6px}
+.slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--navy-18)}
+.slot:last-child{border-bottom:none}
+.slot-label{font-weight:600;color:var(--navy);flex:1 1 140px}
+.slot-needed{background:var(--gold-18);color:var(--navy);font-weight:700;font-size:.85rem;padding:3px 12px;border-radius:20px;white-space:nowrap}
+.slot-who{color:var(--ink-72);font-size:.95rem}
+.btn-small{padding:9px 18px;font-size:.95rem}
+.claim-form,.add-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.claim-form input,.add-form input{flex:1 1 150px;min-height:44px;padding:10px 12px;font:inherit;border:1px solid var(--navy-25);border-radius:6px;background:#fff;color:var(--ink)}
+.add-form{margin-top:14px;padding-top:14px;border-top:1px solid var(--navy-18)}
+@media(max-width:600px){.slot-label{flex-basis:100%}.claim-form{flex-basis:100%}}
+</style></head><body>
+<header class="site"><img class="seal" data-config-src="seals.onDark" src="../assets/omega-seal-cream-280.png" width="280" height="280" alt="Seal of Your Lodge Name">
+<p class="lodge-name" data-config="lodgeName">Your Lodge Name</p><p class="lodge-sub"><span data-config="city">Your City</span>, <span data-config="stateLong">Florida</span> · <span data-config="jurisdiction">F. &amp; A.M.</span></p>
+<nav class="main"><a href="../index.html">Home</a><a href="../faq.html">Join &amp; FAQ</a><a href="../history.html">History</a><a href="../past-masters.html">Past Masters</a><a href="../misconceptions.html">Misconceptions</a><a href="../events.html">Events</a><a href="../district-lodges.html">District Lodges</a><a href="../organizations.html">Masonic Organizations</a><a href="../shop.html">Shop</a><a href="../visit.html">Visit</a><a href="../members/">Members</a></nav></header>
+<main class="wrap"><h1>Dinner Board</h1>
+<p>Dinner is served at <span data-config="meetingInfo.dinnerTime">6:00 P.M.</span> before each stated meeting (<span data-config="meetingInfo.statedMeetings">[Your stated meeting nights]</span>). This board shows what each dinner still needs. Claim an item by entering your name next to it, and release it if your plans change so another brother can take it. No account is needed; your name on the item is the sign-up.</p>
+<p id="board-status" class="board-status" aria-live="polite"></p>
+<section id="next-dinner" class="hero inset" hidden></section>
+<div id="board"><div class="card"><p>Loading the board...</p></div></div>
+</main>
+<footer class="site"><img class="seal" data-config-src="seals.onDark" src="../assets/omega-seal-cream-280.png" width="280" height="280" alt="Seal of Your Lodge Name">
+<p><strong data-config="lodgeNameFull">Your Lodge Name, F. &amp; A.M.</strong><br><span data-config="address">[Your lodge's full address]</span><br>Chartered <span data-config="charteredDate">[Charter date]</span></p></footer>
+<script src="../assets/config.js"></script>
+<script src="dinner.js"></script></body></html>

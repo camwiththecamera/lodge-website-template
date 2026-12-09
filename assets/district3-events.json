@@ -1,0 +1,12 @@
+{
+  "source": "Grand Lodge of Florida public calendar",
+  "source_url": "https://grandlodgefl.app/api/public/events",
+  "district": 0,
+  "pull_date": "",
+  "generated": "",
+  "window_start": "",
+  "window_end": "",
+  "window_days": 90,
+  "months": [],
+  "events": []
+}

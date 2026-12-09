@@ -1,0 +1,35 @@
+# Your Lodge Name — repo hygiene
+# See DEPLOY-SECURITY.md: the GitHub repo for this site must be PRIVATE.
+# Even in a private repo, the controlled PDFs below are the crown jewels:
+# the ruling is they should NOT be committed at all — keep them out of git,
+# and upload them at deploy time straight into the protected
+# members/library/ directory via cPanel File Manager / SFTP. If they were committed before
+# this file existed, .gitignore alone does not remove them:
+#   git rm --cached members/library/florida-floorwork-manual-2025.pdf
+#   git rm --cached members/library/digest-of-masonic-law-florida-part-1-table-of-contents.pdf
+# …and treat any PUBLIC-repo exposure as a leak: the file must be replaced
+# (history rewrite does not un-download copies already taken).
+members/library/florida-floorwork-manual-2025.pdf
+members/library/digest-of-masonic-law-florida-part-1-table-of-contents.pdf
+
+# Every other shelved library document gets the same treatment: the whole
+# Member Library is members-only material (several items are copyrighted
+# excerpts — see DEPLOY-SECURITY.md L-1), so no library document is
+# committed. Upload all of them at deploy time into the protected
+# members/library/ directory, same as the controlled PDFs above.
+# (members/library/.htaccess.TEMPLATE is NOT matched by these patterns and
+# stays in the repo on purpose — it is a config template, not a document.)
+members/library/*.pdf
+members/library/*.docx
+
+# Password files and local server config never belong in the repo.
+.htpasswd
+*.passwd
+.htaccess.local
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Python bytecode from the events-refresh script
+scripts/__pycache__/
