@@ -28,7 +28,20 @@ function db(): PDO {
     $pdo = new PDO('sqlite:' . $dir . '/portal.sqlite');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->exec("CREATE TABLE IF NOT EXISTS dinners (id INTEGER PRIMARY KEY, date TEXT, note TEXT DEFAULT '')");
-    $pdo->exec("CREATE TABLE IF NOT EXISTS slots (id INTEGER PRIMARY KEY, dinner_id INTEGER, label TEXT, claimed_by TEXT NULL)");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS slots (id INTEGER PRIMARY KEY, dinner_id INTEGER, label TEXT, claimed_by TEXT NULL, detail TEXT DEFAULT '', custom INTEGER DEFAULT 0)");
+    // Older databases: a claim also records what the brother is bringing
+    // (detail), and a brother-added dish is marked custom so releasing it
+    // removes the row instead of returning it to the needed list.
+    $slotCols = [];
+    foreach ($pdo->query('PRAGMA table_info(slots)')->fetchAll(PDO::FETCH_ASSOC) as $col) {
+        $slotCols[] = (string)$col['name'];
+    }
+    if (!in_array('detail', $slotCols, true)) {
+        $pdo->exec("ALTER TABLE slots ADD COLUMN detail TEXT DEFAULT ''");
+    }
+    if (!in_array('custom', $slotCols, true)) {
+        $pdo->exec("ALTER TABLE slots ADD COLUMN custom INTEGER DEFAULT 0");
+    }
     $count = (int)$pdo->query('SELECT COUNT(*) FROM dinners')->fetchColumn();
     if ($count === 0) {
         $seedDinners = [
@@ -136,7 +149,7 @@ function notify_recipients(PDO $pdo, string $flag): array {
 function notify_watchers(PDO $pdo, string $flag, string $subject, string $body): void {
     // Best effort only: a mail problem must never change the board's answer.
     try {
-        $headers = "From: Lodge Website <website@example.com>\r\n"
+        $headers = "From: Your Lodge Website <website@example.com>\r\n"
             . "Content-Type: text/plain; charset=UTF-8\r\n";
         foreach (notify_recipients($pdo, $flag) as $to) {
             mail($to, $subject, $body, $headers);
@@ -152,7 +165,7 @@ function dinner_line(string $date, string $note): string {
     return $line;
 }
 function slot_notice(PDO $pdo, int $slotId): ?array {
-    $stmt = $pdo->prepare('SELECT s.label AS label, s.claimed_by AS claimed_by, d.date AS date, d.note AS note FROM slots s JOIN dinners d ON d.id = s.dinner_id WHERE s.id = :id');
+    $stmt = $pdo->prepare('SELECT s.label AS label, s.claimed_by AS claimed_by, s.detail AS detail, s.custom AS custom, d.date AS date, d.note AS note FROM slots s JOIN dinners d ON d.id = s.dinner_id WHERE s.id = :id');
     $stmt->execute([':id' => $slotId]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     return $row === false ? null : $row;
@@ -160,7 +173,7 @@ function slot_notice(PDO $pdo, int $slotId): ?array {
 function board_state(PDO $pdo): array {
     $dinners = [];
     $dRows = $pdo->query('SELECT id, date, note FROM dinners ORDER BY date ASC, id ASC')->fetchAll(PDO::FETCH_ASSOC);
-    $sStmt = $pdo->prepare('SELECT id, label, claimed_by FROM slots WHERE dinner_id = :id ORDER BY id ASC');
+    $sStmt = $pdo->prepare('SELECT id, label, claimed_by, detail, custom FROM slots WHERE dinner_id = :id ORDER BY id ASC');
     foreach ($dRows as $d) {
         $sStmt->execute([':id' => (int)$d['id']]);
         $slots = [];
@@ -169,6 +182,8 @@ function board_state(PDO $pdo): array {
                 'id' => (int)$s['id'],
                 'label' => $s['label'],
                 'claimed_by' => ($s['claimed_by'] === null || $s['claimed_by'] === '') ? null : $s['claimed_by'],
+                'detail' => (string)($s['detail'] ?? ''),
+                'custom' => (int)($s['custom'] ?? 0) === 1,
             ];
         }
         $dinners[] = [
@@ -226,11 +241,12 @@ try {
     if ($action === 'claim') {
         $slotId = (int)($data['slot_id'] ?? 0);
         $name = field($data, 'name', 80);
-        if ($slotId <= 0 || $name === '') {
-            json_out(['error' => 'The board needs the item and your name.'], 422);
+        $detail = field($data, 'detail', 120);
+        if ($slotId <= 0 || $name === '' || $detail === '') {
+            json_out(['error' => 'The board needs your name and what you are bringing.'], 422);
         }
-        $stmt = $pdo->prepare("UPDATE slots SET claimed_by = :name WHERE id = :id AND (claimed_by IS NULL OR claimed_by = '')");
-        $stmt->execute([':name' => $name, ':id' => $slotId]);
+        $stmt = $pdo->prepare("UPDATE slots SET claimed_by = :name, detail = :detail WHERE id = :id AND (claimed_by IS NULL OR claimed_by = '')");
+        $stmt->execute([':name' => $name, ':detail' => $detail, ':id' => $slotId]);
         if ($stmt->rowCount() === 0) {
             $check = $pdo->prepare('SELECT claimed_by FROM slots WHERE id = :id');
             $check->execute([':id' => $slotId]);
@@ -249,13 +265,14 @@ try {
                     "A dinner board item was claimed.\n\n"
                     . 'Dinner: ' . dinner_line((string)$notice['date'], (string)$notice['note']) . "\n"
                     . 'Item: ' . $notice['label'] . "\n"
+                    . 'Bringing: ' . $detail . "\n"
                     . 'Brother: ' . $name . "\n"
                 );
             }
         } catch (Throwable $ignored) {
             // The claim is saved; the notice is best effort.
         }
-        json_out(['ok' => true, 'slot_id' => $slotId, 'claimed_by' => $name]);
+        json_out(['ok' => true, 'slot_id' => $slotId, 'claimed_by' => $name, 'detail' => $detail]);
     }
 
     if ($action === 'release') {
@@ -269,7 +286,11 @@ try {
         if ($before === null) {
             json_out(['error' => 'That item no longer exists.'], 404);
         }
-        $stmt = $pdo->prepare('UPDATE slots SET claimed_by = NULL WHERE id = :id');
+        if ((int)($before['custom'] ?? 0) === 1) {
+            $stmt = $pdo->prepare('DELETE FROM slots WHERE id = :id');
+        } else {
+            $stmt = $pdo->prepare("UPDATE slots SET claimed_by = NULL, detail = '' WHERE id = :id");
+        }
         $stmt->execute([':id' => $slotId]);
         touch($lock);
         $releasedName = ($before['claimed_by'] === null || $before['claimed_by'] === '') ? '' : (string)$before['claimed_by'];
@@ -285,9 +306,12 @@ try {
         json_out(['ok' => true, 'slot_id' => $slotId]);
     }
 
-    // add_slot
+    // add_slot: with a name, the brother is adding a dish he is bringing,
+    // so it lands already claimed by him (and marked custom). Without a
+    // name it is an unclaimed item for the needed list, as before.
     $dinnerId = (int)($data['dinner_id'] ?? 0);
     $label = field($data, 'label', 80);
+    $name = field($data, 'name', 80);
     if ($dinnerId <= 0 || $label === '') {
         json_out(['error' => 'The board needs the dinner and the item name.'], 422);
     }
@@ -296,8 +320,13 @@ try {
     if ($check->fetch(PDO::FETCH_ASSOC) === false) {
         json_out(['error' => 'That dinner no longer exists.'], 404);
     }
-    $stmt = $pdo->prepare('INSERT INTO slots (dinner_id, label, claimed_by) VALUES (:dinner_id, :label, NULL)');
-    $stmt->execute([':dinner_id' => $dinnerId, ':label' => $label]);
+    if ($name !== '') {
+        $stmt = $pdo->prepare('INSERT INTO slots (dinner_id, label, claimed_by, detail, custom) VALUES (:dinner_id, :label, :name, \'\', 1)');
+        $stmt->execute([':dinner_id' => $dinnerId, ':label' => $label, ':name' => $name]);
+    } else {
+        $stmt = $pdo->prepare('INSERT INTO slots (dinner_id, label, claimed_by) VALUES (:dinner_id, :label, NULL)');
+        $stmt->execute([':dinner_id' => $dinnerId, ':label' => $label]);
+    }
     $newSlotId = (int)$pdo->lastInsertId();
     touch($lock);
     try {
@@ -310,12 +339,13 @@ try {
                 "A new item was added to the dinner board.\n\n"
                 . 'Dinner: ' . dinner_line((string)$dRow['date'], (string)$dRow['note']) . "\n"
                 . 'Item: ' . $label . "\n"
+                . ($name !== '' ? 'Brother: ' . $name . "\n" : '')
             );
         }
     } catch (Throwable $ignored) {
         // The item is saved; the notice is best effort.
     }
-    json_out(['ok' => true, 'slot_id' => $newSlotId, 'dinner_id' => $dinnerId, 'label' => $label]);
+    json_out(['ok' => true, 'slot_id' => $newSlotId, 'dinner_id' => $dinnerId, 'label' => $label, 'claimed_by' => $name !== '' ? $name : null]);
 } catch (Throwable $e) {
     json_out(['error' => 'The change could not be saved. Please try again.'], 500);
 }

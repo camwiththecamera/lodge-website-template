@@ -1,6 +1,6 @@
 // Your Lodge Name: Dinner Board.
 // Loads board state from api.php, renders upcoming dinners, and handles
-// claim / release / add-item posts. All brother-supplied text is rendered
+// claim / release / add-dish posts. All brother-supplied text is rendered
 // with textContent, never as HTML.
 (function () {
   'use strict';
@@ -129,7 +129,7 @@
     var list = el('ul', 'needed-list');
     needed.forEach(function (s) { list.appendChild(el('li', null, s.label)); });
     nextEl.appendChild(list);
-    nextEl.appendChild(el('p', 'small', 'Claim an item in the list below by entering your name next to it.'));
+    nextEl.appendChild(el('p', 'small', 'Claim an item below with your name and what you are bringing — or add a dish of your own.'));
   }
 
   function dinnerCard(dinner, isNext) {
@@ -153,11 +153,15 @@
     var row = el('div', 'slot' + (slot.claimed_by ? ' claimed' : ''));
     row.appendChild(el('span', 'slot-label', slot.label));
     if (slot.claimed_by) {
-      row.appendChild(el('span', 'slot-who', 'Claimed by ' + slot.claimed_by));
-      var rel = el('button', 'btn outline-dark btn-small', 'Release');
+      var who = slot.detail ? (slot.detail + ' — claimed by ' + slot.claimed_by) : ('Claimed by ' + slot.claimed_by);
+      row.appendChild(el('span', 'slot-who', who));
+      var rel = el('button', 'btn outline-dark btn-small', slot.custom ? 'Remove' : 'Release');
       rel.type = 'button';
       rel.addEventListener('click', function () {
-        if (!window.confirm('Release "' + slot.label + '"? It will show as still needed.')) return;
+        var q = slot.custom
+          ? 'Remove "' + slot.label + '" from the board?'
+          : 'Release "' + slot.label + '"? It will show as still needed.';
+        if (!window.confirm(q)) return;
         rel.disabled = true;
         post('release', { slot_id: slot.id, website: '' })
           .then(refresh)
@@ -177,6 +181,13 @@
     input.maxLength = 80;
     input.value = savedName();
     form.appendChild(input);
+    var dish = document.createElement('input');
+    dish.type = 'text';
+    dish.name = 'detail';
+    dish.placeholder = 'What are you bringing?';
+    dish.setAttribute('aria-label', 'What you are bringing, for ' + slot.label);
+    dish.maxLength = 120;
+    form.appendChild(dish);
     var btn = el('button', 'btn btn-small', 'Claim');
     btn.type = 'submit';
     form.appendChild(btn);
@@ -188,9 +199,15 @@
         input.focus();
         return;
       }
+      var detail = dish.value.trim();
+      if (!detail) {
+        setStatus('Please say what you are bringing — the dish or item.');
+        dish.focus();
+        return;
+      }
       btn.disabled = true;
       var hp = form.querySelector('input[name="website"]');
-      post('claim', { slot_id: slot.id, name: name, website: hp ? hp.value : '' })
+      post('claim', { slot_id: slot.id, name: name, detail: detail, website: hp ? hp.value : '' })
         .then(function () { saveName(name); refresh(); })
         .catch(function (err) { setStatus(err.message); btn.disabled = false; refresh(); });
     });
@@ -201,28 +218,43 @@
   function addSlotForm(dinner) {
     var form = el('form', 'add-form');
     form.appendChild(honeypotField());
+    form.appendChild(el('span', 'add-title', 'Bringing something not listed? Add your dish:'));
     var input = document.createElement('input');
     input.type = 'text';
     input.name = 'label';
-    input.placeholder = 'Add an item, e.g. Green beans';
-    input.setAttribute('aria-label', 'Name of an item to add to this dinner');
+    input.placeholder = 'Your dish, e.g. Green beans';
+    input.setAttribute('aria-label', 'Dish you are bringing to this dinner');
     input.maxLength = 80;
     form.appendChild(input);
-    var btn = el('button', 'btn outline-dark btn-small', 'Add item');
+    var nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.name = 'name';
+    nameInput.placeholder = 'Your name';
+    nameInput.setAttribute('aria-label', 'Your name, for the dish you are adding');
+    nameInput.maxLength = 80;
+    nameInput.value = savedName();
+    form.appendChild(nameInput);
+    var btn = el('button', 'btn outline-dark btn-small', 'Add dish');
     btn.type = 'submit';
     form.appendChild(btn);
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var label = input.value.trim();
       if (!label) {
-        setStatus('Please type the item to add.');
+        setStatus('Please type the dish you are bringing.');
         input.focus();
+        return;
+      }
+      var name = nameInput.value.trim();
+      if (!name) {
+        setStatus('Please enter your name with your dish.');
+        nameInput.focus();
         return;
       }
       btn.disabled = true;
       var hp = form.querySelector('input[name="website"]');
-      post('add_slot', { dinner_id: dinner.id, label: label, website: hp ? hp.value : '' })
-        .then(refresh)
+      post('add_slot', { dinner_id: dinner.id, label: label, name: name, website: hp ? hp.value : '' })
+        .then(function () { saveName(name); refresh(); })
         .catch(function (err) { setStatus(err.message); btn.disabled = false; });
     });
     return form;

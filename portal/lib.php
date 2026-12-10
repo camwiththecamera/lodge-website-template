@@ -73,8 +73,11 @@ function portal_create_tables(PDO $pdo) {
         id INTEGER PRIMARY KEY,
         dinner_id INTEGER,
         label TEXT,
-        claimed_by TEXT NULL
+        claimed_by TEXT NULL,
+        detail TEXT DEFAULT '',
+        custom INTEGER DEFAULT 0
     )");
+    portal_migrate_slot_columns($pdo);
     portal_migrate_users_email($pdo);
     portal_migrate_notify_columns($pdo);
     portal_migrate_member_columns($pdo);
@@ -102,6 +105,21 @@ function portal_create_tables(PDO $pdo) {
     )");
     portal_seed_dinners($pdo);
     ensure_future_dinners($pdo);
+}
+
+function portal_migrate_slot_columns(PDO $pdo): void {
+    // Dinner board: a claim records what the brother is bringing (detail);
+    // a brother-added dish is custom, so releasing it removes the row.
+    $have = [];
+    foreach ($pdo->query('PRAGMA table_info(slots)')->fetchAll() as $col) {
+        $have[] = (string)$col['name'];
+    }
+    if (!in_array('detail', $have, true)) {
+        $pdo->exec("ALTER TABLE slots ADD COLUMN detail TEXT DEFAULT ''");
+    }
+    if (!in_array('custom', $have, true)) {
+        $pdo->exec("ALTER TABLE slots ADD COLUMN custom INTEGER DEFAULT 0");
+    }
 }
 
 function portal_migrate_users_email(PDO $pdo) {
