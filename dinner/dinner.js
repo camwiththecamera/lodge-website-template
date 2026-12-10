@@ -8,7 +8,6 @@
   var statusEl = document.getElementById('board-status');
   var nextEl = document.getElementById('next-dinner');
   var boardEl = document.getElementById('board');
-  var NAME_KEY = 'lodge-dinner-name';
 
   function setStatus(msg) {
     statusEl.textContent = msg || '';
@@ -36,13 +35,6 @@
     return d.toLocaleDateString('en-US', {
       weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
     });
-  }
-
-  function savedName() {
-    try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; }
-  }
-  function saveName(name) {
-    try { localStorage.setItem(NAME_KEY, name); } catch (e) { /* private mode */ }
   }
 
   function post(action, payload) {
@@ -179,7 +171,6 @@
     input.placeholder = 'Your name';
     input.setAttribute('aria-label', 'Your name, to claim ' + slot.label);
     input.maxLength = 80;
-    input.value = savedName();
     form.appendChild(input);
     var dish = document.createElement('input');
     dish.type = 'text';
@@ -208,7 +199,7 @@
       btn.disabled = true;
       var hp = form.querySelector('input[name="website"]');
       post('claim', { slot_id: slot.id, name: name, detail: detail, website: hp ? hp.value : '' })
-        .then(function () { saveName(name); refresh(); })
+        .then(refresh)
         .catch(function (err) { setStatus(err.message); btn.disabled = false; refresh(); });
     });
     row.appendChild(form);
@@ -232,7 +223,6 @@
     nameInput.placeholder = 'Your name';
     nameInput.setAttribute('aria-label', 'Your name, for the dish you are adding');
     nameInput.maxLength = 80;
-    nameInput.value = savedName();
     form.appendChild(nameInput);
     var btn = el('button', 'btn outline-dark btn-small', 'Add dish');
     btn.type = 'submit';
@@ -254,7 +244,7 @@
       btn.disabled = true;
       var hp = form.querySelector('input[name="website"]');
       post('add_slot', { dinner_id: dinner.id, label: label, name: name, website: hp ? hp.value : '' })
-        .then(function () { saveName(name); refresh(); })
+        .then(refresh)
         .catch(function (err) { setStatus(err.message); btn.disabled = false; });
     });
     return form;
